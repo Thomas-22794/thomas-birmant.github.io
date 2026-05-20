@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thomas — Student, future BBA at HEC Montréal</title>
+  <meta name="description" content="Personal site of Thomas Birmant — French high-school graduate heading to HEC Montréal BBA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0e8dc;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* GRADIENT BLOBS */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-orange {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #f97316 0%, #fb923c 40%, transparent 70%);
+      top: -80px; left: -100px;
+      opacity: 0.55;
+    }
+    .blob-pink {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #f472b6 0%, #ec4899 50%, transparent 70%);
+      top: 60px; left: 120px;
+      opacity: 0.35;
+    }
+    .blob-peach {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, #fbbf24 0%, #fb923c 50%, transparent 70%);
+      bottom: 80px; right: -60px;
+      opacity: 0.3;
+    }
+
+    /* LAYOUT */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 0;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    .nav-dot {
+      width: 9px; height: 9px;
+      background: #ec4899;
+      border-radius: 50%;
+    }
+
+    .nav-btn {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      text-decoration: none;
+      background: white;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 999px;
+      padding: 0.45rem 1.2rem;
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: #f5f5f5; }
+
+    /* CARDS */
+    .card {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.8);
+      padding: 2rem 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* HERO CARD */
+    .hero-card {
+      padding: 2.5rem 2.5rem 2.8rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 1rem;
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      color: #1a1a1a;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-h1 .pink {
+      color: #ec4899;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.75;
+      max-width: 520px;
+    }
+
+    .hero-sub strong { font-weight: 600; color: #1a1a1a; }
+
+    /* SECTION TITLE */
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.75;
+    }
+
+    /* EDU GRID */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .edu-card {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.8);
+      padding: 1.5rem 1.8rem;
+    }
+
+    .edu-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-school {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-degree {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ec4899;
+    }
+
+    /* BOTTOM GRID */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.7fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* INTEREST TAGS */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: #333;
+      background: white;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+    }
+
+    /* LANGUAGES */
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .lang-row { display: flex; flex-direction: column; gap: 5px; }
+
+    .lang-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .lang-level-label {
+      font-size: 0.78rem;
+      color: #888;
+      font-weight: 400;
+    }
+
+    .lang-bar-bg {
+      height: 4px;
+      background: rgba(0,0,0,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-bar {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .bar-full  { background: linear-gradient(90deg, #ec4899, #f97316); width: 100%; }
+    .bar-c2    { background: linear-gradient(90deg, #ec4899, #f97316); width: 88%; }
+    .bar-b2    { background: linear-gradient(90deg, #ec4899, #f97316); width: 65%; }
+
+    /* CONTACT CARD */
+    .contact-card {
+      padding: 2.2rem 2.5rem 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-h {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 0;
+    }
+
+    .contact-sub {
+      font-size: 0.88rem;
+      color: #888;
+      line-height: 1.6;
+      margin-top: 0.4rem;
+    }
+
+    .contact-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .contact-item {
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 16px;
+      padding: 1.2rem 1.3rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg { width: 16px; height: 16px; }
+
+    .contact-type {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .contact-email {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-action-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .btn-pink {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: white;
+      background: #ec4899;
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-pink:hover { background: #db2777; }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #555;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn-copy:hover { background: rgba(0,0,0,0.06); }
+
+    .open-profile {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #555;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 4px;
+    }
+    .open-profile:hover { color: #1a1a1a; }
+
+    /* FOOTER */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 0.5rem;
+      font-size: 0.8rem;
+      color: #888;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%) translateY(1rem);
+      background: #1a1a1a;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.55rem 1.3rem;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .edu-grid { grid-template-columns: 1fr; }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-header-row { flex-direction: column; gap: 0.5rem; }
+      .hero-h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-orange"></div>
+  <div class="blob blob-pink"></div>
+  <div class="blob blob-peach"></div>
+
+  <div class="page">
+
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-brand">
+        <span class="nav-dot"></span>
+        Thomas Birmant
+      </a>
+      <a href="#contact" class="nav-btn">Say hello</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="card hero-card">
+      <p class="hero-eyebrow">Bonjour — I'm</p>
+      <h1 class="hero-h1">
+        Thomas.<br>
+        <span class="pink">Curious by nature,</span><br>
+        building what's next.
+      </h1>
+      <p class="hero-sub">
+        17-year-old French student, graduating high school in a few weeks and joining
+        <strong>HEC Montréal — BBA</strong> next fall. Driven by sport, design and the stories behind every frame.
+      </p>
+    </div>
+
+    <!-- A FEW WORDS -->
+    <div class="card">
+      <p class="card-title">A few words</p>
+      <p class="card-body">
+        From early-morning hiking trails to late-night film sessions, I chase what makes me think and move.
+        Football and the gym keep me sharp; mathematics, photography and car design keep me curious.
+        Always looking for the next story to tell — and the next idea to build.
+      </p>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="edu-grid">
+      <div class="edu-card">
+        <p class="edu-tag">Now · Graduating</p>
+        <p class="edu-school">Lycée Marcelin Berthelot</p>
+        <p class="edu-degree">Baccalauréat · 2026</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-tag">Next Chapter</p>
+        <p class="edu-school">HEC Montréal</p>
+        <p class="edu-degree">BBA · 2026</p>
+      </div>
+    </div>
+
+    <!-- INTERESTS + LANGUAGES -->
+    <div class="bottom-grid">
+      <div class="card">
+        <p class="card-title">What I love</p>
+        <div class="tags-wrap">
+          <span class="tag">Football</span>
+          <span class="tag">Musculation</span>
+          <span class="tag">Hiking</span>
+          <span class="tag">Cinema</span>
+          <span class="tag">Photography</span>
+          <span class="tag">Cars</span>
+          <span class="tag">Design</span>
+          <span class="tag">Mathematics</span>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title">Languages</p>
+        <div class="lang-list">
+          <div class="lang-row">
+            <div class="lang-header">
+              <span>Français</span>
+              <span class="lang-level-label">Native</span>
+            </div>
+            <div class="lang-bar-bg"><div class="lang-bar bar-full"></div></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-header">
+              <span>English</span>
+              <span class="lang-level-label">C2</span>
+            </div>
+            <div class="lang-bar-bg"><div class="lang-bar bar-c2"></div></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-header">
+              <span>Español</span>
+              <span class="lang-level-label">B2</span>
+            </div>
+            <div class="lang-bar-bg"><div class="lang-bar bar-b2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card contact-card" id="contact">
+      <div class="contact-header-row">
+        <div>
+          <p class="contact-eyebrow">Get in touch</p>
+          <h2 class="contact-h">Let's start a conversation.</h2>
+        </div>
+        <p class="contact-sub">Reach out for a chat, a coffee in Paris, or a question about HEC.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Email -->
+        <div class="contact-item">
+          <div class="contact-icon-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+            </div>
+            <span class="contact-type">Email</span>
+          </div>
+          <p class="contact-email">tom.birmant@gmail.com</p>
+          <div class="contact-action-row">
+            <a href="mailto:tom.birmant@gmail.com" class="btn-pink">
+              Write
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+            <button class="btn-copy" onclick="copyEmail()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <a class="contact-item" href="https://www.linkedin.com/in/thomas-birmant-82061b3b4" target="_blank" rel="noopener">
+          <div class="contact-icon-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <span class="contact-type">LinkedIn</span>
+          </div>
+          <p class="contact-label">Connect professionally</p>
+          <span class="open-profile">
+            Open profile
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </span>
+        </a>
+
+        <!-- Instagram -->
+        <a class="contact-item" href="https://www.instagram.com/thommas.bt" target="_blank" rel="noopener">
+          <div class="contact-icon-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="#555"/></svg>
+            </div>
+            <span class="contact-type">Instagram</span>
+          </div>
+          <p class="contact-label">Follow the everyday</p>
+          <span class="open-profile">
+            Open profile
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <span>© 2026 Thomas Birmant.</span>
+      <span>Paris → Montréal</span>
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    function copyEmail() {
+      navigator.clipboard.writeText('tom.birmant@gmail.com').then(() => {
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
